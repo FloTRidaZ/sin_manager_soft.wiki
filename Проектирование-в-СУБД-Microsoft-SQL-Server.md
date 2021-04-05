@@ -281,6 +281,10 @@ CREATE TABLE orders(
 
 	status int NOT NULL DEFAULT 2,
 
+        region int NOT NULL,
+
+	CONSTRAINT orders_region_fk FOREIGN KEY(region) REFERENCES region(id),
+
 	CONSTRAINT orders_pk PRIMARY KEY(id),
 
 	CONSTRAINT orders_user_id_fk FOREIGN KEY(user_id) REFERENCES users(telephone),
