@@ -28,6 +28,7 @@ CREATE TABLE description_resource AS FILETABLE WITH(
 );
 
 CREATE TABLE product_type(
+
 	id int identity(0, 1) NOT NULL,
 
 	name nvarchar(max) NOT NULL,
@@ -79,6 +80,7 @@ CREATE TABLE product_picture(
 );
 
 CREATE TABLE artist(
+
 	id int identity(0, 1) NOT NULL,
 
 	name nvarchar(max) NOT NULL,
@@ -96,6 +98,7 @@ CREATE TABLE artist(
 );
 
 CREATE TABLE album(
+
 	id int identity(0, 1) NOT NULL,
 
 	name nvarchar(max) NOT NULL,
@@ -119,6 +122,7 @@ CREATE TABLE album(
 );
 
 CREATE TABLE song(
+
 	id int identity(0, 1) NOT NULL,
 
 	name nvarchar(max) NOT NULL,
@@ -136,6 +140,7 @@ CREATE TABLE song(
 );
 
 CREATE TABLE album_product(
+
 	album int NOT NULL UNIQUE,
 
 	product int NOT NULL,
@@ -167,6 +172,7 @@ CREATE TABLE users(
 );
 
 CREATE TABLE region(
+
 	id int identity(0, 1) NOT NULL,
 
 	name nvarchar(max),
@@ -192,6 +198,7 @@ CREATE TABLE predication(
 );
 
 CREATE TABLE delivery_price(
+
 	id int identity(0, 1) NOT NULL,
 
 	region int NOT NULL DEFAULT 0,
@@ -207,6 +214,7 @@ CREATE TABLE delivery_price(
 );
 
 CREATE TABLE mail_service(
+
 	id int identity(0, 1) NOT NULL,
 
 	name nvarchar(max) NOT NULL,
@@ -216,6 +224,7 @@ CREATE TABLE mail_service(
 );
 
 CREATE TABLE mail_predication(
+
 	mail int NOT NULL,
 
 	predication int NOT NULL,
@@ -229,6 +238,7 @@ CREATE TABLE mail_predication(
 );
 
 CREATE TABLE mail_delivery_price(
+
 	mail int NOT NULL,
 
 	delivery_price int NOT NULL,
@@ -242,6 +252,7 @@ CREATE TABLE mail_delivery_price(
 );
 
 CREATE TABLE order_status(
+
 	id int NOT NULL identity(0, 1),
 
 	value nvarchar(max),
@@ -253,6 +264,7 @@ CREATE TABLE order_status(
 INSERT INTO order_status(value) VALUES('Выполнен'), ('Отменен'), ('Обрабатывается'), ('Отправлен')
 
 CREATE TABLE orders(
+
 	id int NOT NULL identity(0, 1),
 
 	user_id nvarchar(30) NOT NULL,
