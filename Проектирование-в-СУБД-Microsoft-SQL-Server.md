@@ -283,6 +283,8 @@ CREATE TABLE orders(
 
     region int NOT NULL,
 
+    creating_date date NOT NULL DEFAULT CAST(GETDATE() AS date),
+
 	CONSTRAINT orders_region_fk FOREIGN KEY(region) REFERENCES region(id),
 
 	CONSTRAINT orders_pk PRIMARY KEY(id),
