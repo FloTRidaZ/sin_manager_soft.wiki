@@ -37,7 +37,7 @@ CREATE TABLE product_type(
 
 );
 
-INSERT INTO product_type(name) VALUES ('Default');
+INSERT INTO product_type(name) VALUES ('Other');
 
 CREATE TABLE product (
 
@@ -47,21 +47,31 @@ CREATE TABLE product (
 
 	price int NULL,
 
-	type int NOT NULL DEFAULT 0,
-
 	count int NULL,
 
 	description hierarchyid UNIQUE NOT NULL,
 
 	CONSTRAINT product_price_ck CHECK(price > 0),
 
-	CONSTRAINT product_type_fk FOREIGN KEY(type) REFERENCES product_type(id) ON DELETE SET DEFAULT,
-
 	CONSTRAINT product_pk PRIMARY KEY(id),
 
 	CONSTRAINT product_description_fk FOREIGN KEY(description) REFERENCES description_resource(path_locator),
 
 	CONSTRAINT product_count_ck CHECK(count > 0)
+
+);
+
+CREATE TABLE product_enum (
+
+	product int NOT NULL,
+
+	type int NOT NULL,
+
+	CONSTRAINT product_enum_type_fk FOREIGN KEY(type) REFERENCES product_type(id),
+
+	CONSTRAINT product_enum_product_fk FOREIGN KEY(product) REFERENCES product(id),
+
+	CONSTRAINT product_enum_pk PRIMARY KEY(product, type)
 
 );
 
