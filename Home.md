@@ -1,4 +1,4 @@
-# Добро пожаловать на S.I.N Server Soft вики
+# Добро пожаловать на S.I.N Manager Soft вики
 
 ## Содержание
 1. [О проекте](https://github.com/FloTRidaZ/sin_server_soft/wiki/О-проекте)
